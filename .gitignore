@@ -1,0 +1,5 @@
+# Compiled build artifacts and dependencies
+**/target
+
+# macOS system files
+.DS_Store
