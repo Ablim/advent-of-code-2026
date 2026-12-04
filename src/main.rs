@@ -14,7 +14,10 @@ fn main() {
 
     println!();
 
-    let part_2 = 0;
     println!("Part 2");
-    println!("{part_2}");
+    let part_2 = day_1::solve_part_2();
+    match part_2 {
+        Ok(value) => println!("{value}"),
+        Err(e) => eprintln!("{e}"),
+    }
 }
