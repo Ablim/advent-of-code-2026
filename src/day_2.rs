@@ -1,4 +1,5 @@
-use std::io::Error;
+use indexmap::indexmap;
+use std::{collections::VecDeque, io::Error};
 const INPUT: &str = include_str!("input_day_2.txt");
 
 pub fn solve_part_1() -> Result<String, Error> {
@@ -17,7 +18,44 @@ pub fn solve_part_1() -> Result<String, Error> {
 }
 
 pub fn solve_part_2() -> Result<String, Error> {
-    Ok(0.to_string())
+    let mut all_steps: VecDeque<_> = INPUT.chars().collect();
+    let mut color_count_map = indexmap! {
+        'r' => 0,
+        'v' => 0,
+        'b' => 0,
+        'g' => 0,
+        'y' => 0,
+        'o' => 0,
+    };
+
+    while all_steps.len() > 0 {
+        let step = all_steps.pop_front();
+
+        match step {
+            Some(color) => {
+                if let Some(count) = color_count_map.get_mut(&color) {
+                    *count += 1;
+                }
+            }
+            None => panic!(),
+        }
+    }
+
+    // println!("{:#?}", color_count_map);
+
+    let mut current_way_point = 'r';
+    let mut total_distance = 0;
+
+    for (way_point, count) in color_count_map {
+        if count == 0 {
+            continue;
+        }
+
+        total_distance += get_distance(current_way_point, way_point) + count * 6 - 6;
+        current_way_point = way_point;
+    }
+
+    Ok(total_distance.to_string())
 }
 
 fn get_distance(a: char, b: char) -> i32 {
